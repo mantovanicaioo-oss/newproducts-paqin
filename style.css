@@ -166,28 +166,29 @@ h2 { font-size: clamp(1.9rem, 4.2vw, 3.1rem); line-height: 1.08; font-weight: 80
   .hint__line, .fallback { animation: none; }
 }
 
-/* Foto oficial do produto com movimento 3D suave */
-#scene { opacity: 0; }
-.product-showcase {
-  position: fixed; z-index: 1; top: 50%; right: clamp(2%, 7vw, 110px);
+/* Foto oficial do produto: dentro do primeiro painel para não ficar atrás da camada da página */
+#inicio { isolation: isolate; }
+#inicio .product-showcase {
+  position: absolute; z-index: 1; top: 50%; right: clamp(2%, 7vw, 110px);
   width: min(49vw, 680px); aspect-ratio: 1; pointer-events: none;
   perspective: 1100px; transform: translateY(-52%);
   filter: drop-shadow(0 34px 42px rgba(0,0,0,.38));
 }
-.product-showcase img {
+#inicio .product-showcase img {
   display: block; width: 100%; height: 100%; object-fit: contain;
   border-radius: 28px; transform-style: preserve-3d;
   animation: product-float 7s ease-in-out infinite;
 }
+#inicio .copy { position: relative; z-index: 2; }
 @keyframes product-float {
   0%,100% { transform: rotateX(3deg) rotateY(-8deg) rotateZ(-1deg) translate3d(0,0,0) scale(1); }
   50% { transform: rotateX(-2deg) rotateY(7deg) rotateZ(1deg) translate3d(0,-16px,24px) scale(1.025); }
 }
 @media (max-width: 820px), (max-aspect-ratio: 1/1) {
-  .product-showcase { top: 15%; right: 50%; transform: translateX(50%); width: min(78vw, 430px); opacity: .92; }
-  .product-showcase img { animation-duration: 8s; }
-  #inicio .copy { position: relative; z-index: 2; margin-top: 36svh; }
+  #inicio .product-showcase { top: 2%; left: 50%; right: auto; width: min(78vw, 430px); transform: translateX(-50%); }
+  #inicio .product-showcase img { animation-duration: 8s; }
+  #inicio .copy { margin-top: 36svh; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .product-showcase img { animation: none; }
+  #inicio .product-showcase img { animation: none; }
 }
