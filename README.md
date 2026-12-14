@@ -1,6 +1,6 @@
-# NewProducts — PAQIN
+# NewProducts — Massageador
 
-Landing page responsiva em React + TypeScript + Vite para apresentar o Travesseiro Massageador Cervical PAQIN.
+Landing page original em HTML, CSS e JavaScript, com modelo 3D procedural em Three.js, animações de rolagem e interação por arraste.
 
 ## Executar localmente
 
@@ -9,17 +9,17 @@ npm install
 npm run dev
 ```
 
-## Gerar build
+## Build de produção
 
 ```bash
 npm run build
+npm run preview
 ```
+
+O Vite usa o `index.html` da raiz como entrada. Os arquivos `style.css`, `model.js` e `app.js` são carregados pela página. O Three.js é carregado pela CDN.
 
 ## Antes de publicar
 
-- Substituir os espaços identificados por **FOTO REAL DO PAQIN** pela fotografia oficial do produto.
-- Configurar o botão de compra com o link real do checkout ou canal de venda.
-- Inserir preço, disponibilidade, frete e condições comerciais somente depois de confirmados.
-- Revisar as informações técnicas com a embalagem/manual do produto.
-
-O projeto não contém checkout, avaliações fictícias ou promessas de resultado médico.
+- Adicionar a foto oficial do produto como `produto.png` na raiz (a página oculta a área da foto se o arquivo não existir).
+- Preencher preço, preço anterior, parcelas e link de checkout no objeto `CONFIG` no início de `app.js`.
+- Conferir as informações e as condições comerciais antes de anunciar.
