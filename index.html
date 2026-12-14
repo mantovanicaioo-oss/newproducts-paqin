@@ -1,17 +1,118 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0b0c10" />
-    <meta name="description" content="Conheça o Travesseiro Massageador Cervical PAQIN. Tecnologia para transformar seus momentos de descanso." />
-    <title>Travesseiro Massageador Cervical PAQIN | NewProducts</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Massageador | NewProducts</title>
+  <meta name="description" content="Massageador com nódulos de massagem, curvatura ergonômica e acabamento macio. Conheça o produto em 3D na NewProducts.">
+  <meta name="theme-color" content="#0b0c0f">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Massageador | NewProducts">
+  <meta property="og:description" content="Relaxe o pescoço, onde você estiver. Conheça o Massageador em 3D.">
+  <script>document.documentElement.className='js';setTimeout(function(){if(!window.__np)document.documentElement.className=''},3000)</script>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script defer src="model.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="glow" id="glow" aria-hidden="true"></div>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="fallback" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="#inicio" aria-label="NewProducts, voltar ao início"><span class="brand__dot"></span>NewProducts</a>
+    <a class="btn btn--sm" href="#comprar">Comprar</a>
+  </header>
+
+  <main>
+    <section class="panel panel--left" id="inicio">
+      <div class="copy">
+        <p class="eyebrow reveal">NewProducts apresenta</p>
+        <h1 class="reveal">Massageador</h1>
+        <p class="tagline reveal">Relaxe o pescoço, onde você estiver.</p>
+        <p class="lead reveal">Design ergonômico, nódulos de massagem e acabamento macio para o seu momento de pausa.</p>
+        <div class="actions reveal">
+          <a class="btn" href="#comprar">Quero o meu</a>
+          <a class="btn btn--ghost" href="#explorar">Ver em 3D</a>
+        </div>
+        <p class="hint reveal"><span class="hint__line"></span>Role para explorar</p>
+      </div>
+    </section>
+
+    <section class="panel panel--right" id="nodulos">
+      <div class="copy">
+        <p class="eyebrow reveal">Massagem</p>
+        <h2 class="reveal">Nódulos pensados para o seu pescoço</h2>
+        <p class="lead reveal">A superfície emborrachada com nódulos acompanha a curva do pescoço para um contato firme e confortável.</p>
+        <ul class="ticks reveal">
+          <li>Superfície com nódulos de massagem</li>
+          <li>Curvatura ergonômica</li>
+          <li>Acabamento emborrachado</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel panel--left" id="conforto">
+      <div class="copy">
+        <p class="eyebrow reveal">Conforto</p>
+        <h2 class="reveal">Macio onde precisa ser</h2>
+        <p class="lead reveal">As laterais em tecido e a peça de apoio deixam o descanso mais agradável, do começo ao fim.</p>
+        <ul class="ticks reveal">
+          <li>Laterais em tecido macio</li>
+          <li>Peça de apoio em tecido</li>
+          <li>Detalhes em cobre no acabamento</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel panel--right" id="controles">
+      <div class="copy">
+        <p class="eyebrow reveal">Praticidade</p>
+        <h2 class="reveal">Controle simples, direto no aparelho</h2>
+        <p class="lead reveal">Os botões ficam na própria ponta do massageador, com detalhes em cobre que combinam com o acabamento.</p>
+      </div>
+    </section>
+
+    <section class="panel panel--center" id="explorar">
+      <div class="stage" id="stage" aria-label="Área para girar o produto em 3D"></div>
+      <div class="copy">
+        <p class="eyebrow reveal">Em 3D</p>
+        <h2 class="reveal">Gire e explore</h2>
+        <p class="lead reveal">Arraste na área acima para ver o Massageador por todos os ângulos.</p>
+      </div>
+    </section>
+
+    <section class="panel panel--left" id="comprar">
+      <div class="copy copy--buy">
+        <p class="eyebrow reveal">Loja NewProducts</p>
+        <h2 class="reveal">Leve o Massageador para casa</h2>
+        <div class="price reveal">
+          <span class="price__old" data-old-price></span>
+          <span class="price__now" data-price></span>
+          <span class="price__inst" data-installments></span>
+        </div>
+        <div class="actions reveal">
+          <a class="btn btn--lg" data-checkout href="#comprar">Comprar agora</a>
+        </div>
+        <figure class="photo reveal">
+          <img src="produto.png" width="1024" height="1024" alt="Massageador NewProducts" loading="lazy" decoding="async"
+               onload="this.parentNode.classList.add('ok')" onerror="this.remove()">
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>© <span id="year">2026</span> NewProducts</span>
+    <span>Este produto não substitui orientação médica.</span>
+  </footer>
+
+  <div class="buybar" id="buybar">
+    <div class="buybar__info"><strong>Massageador</strong><span data-price></span></div>
+    <a class="btn btn--sm" data-checkout href="#comprar">Comprar</a>
+  </div>
+</body>
 </html>
